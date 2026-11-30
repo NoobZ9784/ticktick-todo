@@ -1,0 +1,31 @@
+TICKTICK PRD DOCUMENT
+
+
+Abstract : This is a todo app. used to manage tasks (todo) of users.
+
+Applications : frontend, backend
+
+Architecture : Frontend web app, Backend Monolithic Architecture
+
+DB : SQL
+
+Tech Stack : Frontend - React TS, Backend - Express TS, Database - PostgreSQL
+
+Features : Authentication, Role Based access control, Hashed Passwords, Day wise Task management, Team management.
+
+Frontend Pages : Login Page, Signup Page, Home Page (Dashboard), Teams Page (Team Management), Security Page (Access Control), Task management (Calender, Task lists)
+
+DB Tables : 
+- users (id, full_name, username, password, is_deleted, created_time, updated_time)
+- teams (id, user_id, name, is_deleted, created_time, updated_time)
+- team_users_mapping (id, team_id, user_id, is_deleted, created_time, updated_time)
+- tasks (id, name, desc, date, is_deleted, created_time, updated_time)
+- task_lists (id, name, owner_user_id, is_deleted, created_time, updated_time)
+- task_lists_tasks_mapping (id, task_list_id, task_id, is_deleted, created_time, updated_time)
+- team_task_lists_mapping (id, team_id, task_list_id, is_deleted, created_time, updated_time)
+- user_tasks_mapping (id, user_id, task_id, is_deleted, created_time, updated_time)
+
+- security_role (id, code, is_deleted, created_time, updated_time)
+- security_role_task_lists_mapping (id, role_id, team_tasks_list_mapping_id, is_deleted, created_time, updated_time)
+- security_role_user_mapping (id, role_id, user_id, is_deleted, created_time, updated_time)
+- user_tasks_completion (id, user_id, task_id, is_completed, is_deleted, created_time, updated_time)
