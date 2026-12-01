@@ -29,3 +29,61 @@ DB Tables :
 - security_role_task_lists_mapping (id, role_id, team_tasks_list_mapping_id, is_deleted, created_time, updated_time)
 - security_role_user_mapping (id, role_id, user_id, is_deleted, created_time, updated_time)
 - user_tasks_completion (id, user_id, task_id, is_completed, is_deleted, created_time, updated_time)
+
+
+
+Backend API's 
+
+Authentication :
+- api/auth/signup 
+    method : POST
+    body : {full name, username, password }
+- api/auth/login 
+    method : POST
+    body : {username, password}
+- api/auth/logout
+    method : POST/GET
+    body : {}
+
+Dashboard:
+user -- 
+- api/user/user_info (team, role, access)
+    method : GET
+
+- api/user/task  (CREATE)
+    method : POST
+    body : {role, username, task_name, task_description, task_list_name, scheduled_task_timestamp}
+
+- api/user/task  (READ)
+    method : GET
+
+- api/user/task  (UPDATE)
+    method : PUT
+    body : {role, username, task_name, task_description, task_list_name, is_completed}
+
+- api/user/task  (DELETE)
+    method : DELETE
+    body : {role, username, task_id, task_list_id}
+
+
+
+team --
+- api/user/team (team, team_users, team_users_usernames)
+    method : GET
+
+- api/user/team 
+    method : POST
+    body : {role, username, team_name, user}
+
+- api/user/team 
+    method : PUT & DELETE
+    body : {role, username, team_name, user}
+
+- api/user/role_access
+    method : POST
+    body : {owner_username, task_id, task_list_id, username}
+
+
+
+
+
